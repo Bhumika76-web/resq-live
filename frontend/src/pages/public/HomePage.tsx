@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 
 import {
   ArrowDown,
@@ -13,6 +14,7 @@ import {
 import Header from '../../components/layout/Header'
 import Footer from '../../components/layout/Footer'
 import IncidentMap from '../../components/map/IncidentMap'
+import { useAuth } from '../../hooks/useAuth'
 
 const steps = [
   {
@@ -43,20 +45,28 @@ const portals = [
     title: 'Citizen',
     description: 'Report incidents and follow response updates.',
     icon: Users,
+    path: '/citizen/dashboard',
+    status: 'WORKSPACE AVAILABLE',
   },
   {
     title: 'Responder',
     description: 'Manage assignments and coordinate field operations.',
     icon: Activity,
+    path: '/responder/dashboard',
+    status: 'IN DEVELOPMENT',
   },
   {
     title: 'Administrator',
     description: 'Oversee incidents, teams and critical resources.',
     icon: ShieldCheck,
+    path: '/admin/dashboard',
+    status: 'IN DEVELOPMENT',
   },
 ]
 
 export default function HomePage() {
+  const { isAuthenticated } = useAuth()
+
   return (
     <>
       <Header />
@@ -82,10 +92,13 @@ export default function HomePage() {
             </p>
 
             <div className="hero-actions">
-              <a href="#access" className="primary-button">
+              <Link
+                to="/citizen/report"
+                className="primary-button"
+              >
                 Report an incident
                 <ArrowUpRight size={19} />
-              </a>
+              </Link>
 
               <a href="#how-it-works" className="text-button">
                 How it works <ArrowDown size={16} />
@@ -94,7 +107,7 @@ export default function HomePage() {
 
             <div className="hero-note">
               <ShieldCheck size={18} />
-              Portfolio demonstration · Not an emergency service
+              Portfolio demonstration - Not an emergency service
             </div>
           </div>
 
@@ -151,15 +164,48 @@ export default function HomePage() {
           </div>
 
           <div className="portal-grid">
-            {portals.map(({ title, description, icon: Icon }) => (
+            {portals.map(({
+              title,
+              description,
+              icon: Icon,
+              path,
+              status,
+            }) => (
               <article className="portal-item" key={title}>
                 <Icon size={26} strokeWidth={1.5} />
                 <h3>{title}</h3>
                 <p>{description}</p>
-                <span className="portal-status">IN DEVELOPMENT</span>
+
+                <span className="portal-status">
+                  {status}
+                </span>
+
+                <Link
+                  to={path}
+                  className="portal-access-link"
+                >
+                  Access workspace
+                  <ArrowUpRight size={16} />
+                </Link>
               </article>
             ))}
           </div>
+
+          {!isAuthenticated && (
+            <div className="portal-registration">
+              <p>
+                New to ResQ Live? Join the citizen network.
+              </p>
+
+              <Link
+                to="/register"
+                className="portal-access-link"
+              >
+                Create a citizen account
+                <ArrowUpRight size={16} />
+              </Link>
+            </div>
+          )}
         </section>
       </main>
 

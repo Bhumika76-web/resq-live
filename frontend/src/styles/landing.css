@@ -670,3 +670,52 @@
     letter-spacing: 0;
   }
 }
+
+/* Authenticated portal entry points */
+
+.portal-access-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
+  width: fit-content;
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--color-primary);
+  transition: color var(--transition-fast);
+}
+
+.portal-access-link:hover {
+  color: var(--color-success);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.portal-registration {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 24px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.portal-registration p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+.portal-registration .portal-access-link {
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .portal-registration {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
