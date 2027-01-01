@@ -11,6 +11,9 @@ import SafetyPage from './pages/citizen/SafetyPage'
 import ReportIncidentPage from './pages/citizen/ReportIncidentPage'
 import MyIncidentsPage from './pages/citizen/MyIncidentsPage'
 import IncidentDetailsPage from './pages/citizen/IncidentDetailsPage'
+import AdminLayout from './components/layout/AdminLayout'
+import AdminDashboard from './pages/admin/AdminDashboard'
+
 import './styles/landing.css'
 import './styles/routes.css'
 
@@ -38,8 +41,10 @@ export default function App() {
       </Route>
 
       <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
-        <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
-        <Route path="/admin/dashboard" element={<PortalPlaceholder title="Admin command center" />} />
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<Navigate to="dashboard" replace />} />
+          <Route path="dashboard" element={<AdminDashboard />} />
+        </Route>
       </Route>
 
       <Route path="/unauthorized" element={
