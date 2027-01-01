@@ -16,8 +16,8 @@ public class ResourceService {
  private final IncidentRealtime realtime;
  public ResourceService(JdbcTemplate db, IncidentRepository incidents, AssignmentRepository assignments, IncidentRealtime realtime) {this.db=db;this.incidents=incidents;this.assignments=assignments;this.realtime=realtime;}
  public List<Map<String,Object>> inventory(){return db.queryForList("SELECT id,name,total,available FROM resource_inventory ORDER BY id");}
- public List<Map<String,Object>> allocations(){return db.queryForList("SELECT a.id,a.incident_id AS incidentId,r.name,a.quantity,a.released FROM resource_allocations a JOIN resource_inventory r ON r.id=a.resource_id ORDER BY a.id DESC");}
- public List<Map<String,Object>> mine(long user){return db.queryForList("SELECT a.id,a.incident_id AS incidentId,r.name,a.quantity,a.released FROM resource_allocations a JOIN resource_inventory r ON r.id=a.resource_id JOIN assignments s ON s.incident_id=a.incident_id JOIN responder_profiles p ON p.id=s.responder_id WHERE p.user_id=? ORDER BY a.id DESC",user);}
+ public List<Map<String,Object>> allocations(){return db.queryForList("SELECT a.id,a.incident_id AS \"incidentId\",r.name,a.quantity,a.released FROM resource_allocations a JOIN resource_inventory r ON r.id=a.resource_id ORDER BY a.id DESC");}
+ public List<Map<String,Object>> mine(long user){return db.queryForList("SELECT a.id,a.incident_id AS \"incidentId\",r.name,a.quantity,a.released FROM resource_allocations a JOIN resource_inventory r ON r.id=a.resource_id JOIN assignments s ON s.incident_id=a.incident_id JOIN responder_profiles p ON p.id=s.responder_id WHERE p.user_id=? ORDER BY a.id DESC",user);}
  public List<String> recommend(long id){var i=incidents.findById(id).orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND));return ResourceRules.recommend(i.getCategory().name());}
  @Transactional public void allocate(long incident,long resource,int quantity){
   if(quantity<1 || quantity>10000) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Invalid quantity");
