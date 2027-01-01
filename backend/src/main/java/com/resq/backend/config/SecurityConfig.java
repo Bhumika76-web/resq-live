@@ -54,6 +54,11 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
+                    HttpMethod.GET,
+                    "/ws"
+                ).permitAll()
+
+                .requestMatchers(
                     HttpMethod.POST,
                     "/api/auth/register",
                     "/api/auth/login",

@@ -1,3 +1,5 @@
+import { useRealtime } from '../../hooks/useRealtime'
+import LiveConnection from '../../components/ui/LiveConnection'
 import { useEffect, useState } from 'react'
 import { MapContainer, TileLayer, CircleMarker } from 'react-leaflet'
 import { MapPin, RefreshCw, LogOut, ShieldCheck } from 'lucide-react'
@@ -47,6 +49,8 @@ export default function ResponderDashboard() {
   const visible = operations.filter(
     item => filter === 'ALL' || item.status === filter
   )
+
+  const connection = useRealtime(refresh)
 
   function refresh() {
     setLoading(true)
@@ -98,6 +102,7 @@ export default function ResponderDashboard() {
           <div>
             <small>RESPONDER WORKSPACE</small>
             <h1>Your operations.</h1>
+          <LiveConnection status={connection} />
             <p>Welcome, {user?.fullName}. Manage your response assignments.</p>
           </div>
           <button disabled={loading || saving} onClick={refresh}>

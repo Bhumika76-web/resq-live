@@ -20,6 +20,8 @@ import org.springframework.web.server.ResponseStatusException;
 @Service
 public class IncidentService {
 
+    private final com.resq.backend.realtime.service.IncidentRealtime realtime;
+
     private final IncidentRepository incidentRepository;
     private final IncidentUpdateRepository updateRepository;
     private final UserRepository userRepository;
@@ -29,8 +31,10 @@ public class IncidentService {
             IncidentRepository incidentRepository,
             IncidentUpdateRepository updateRepository,
             UserRepository userRepository,
-            Validator validator
+            Validator validator,
+        com.resq.backend.realtime.service.IncidentRealtime realtime
     ) {
+        this.realtime = realtime;
         this.incidentRepository = incidentRepository;
         this.updateRepository = updateRepository;
         this.userRepository = userRepository;
@@ -79,6 +83,7 @@ public class IncidentService {
 
         updateRepository.save(initialUpdate);
 
+        realtime.changed(citizen.getId());
         return IncidentMapper.toResponse(saved);
     }
 

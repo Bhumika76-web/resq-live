@@ -22,6 +22,8 @@ import java.util.Objects;
 @Service
 public class AdminIncidentService {
 
+    private final com.resq.backend.realtime.service.IncidentRealtime realtime;
+
     private final IncidentRepository incidentRepository;
     private final IncidentUpdateRepository updateRepository;
     private final UserRepository userRepository;
@@ -31,8 +33,10 @@ public class AdminIncidentService {
             IncidentRepository incidentRepository,
             IncidentUpdateRepository updateRepository,
             UserRepository userRepository,
-            IncidentPriorityService priorityService
+            IncidentPriorityService priorityService,
+        com.resq.backend.realtime.service.IncidentRealtime realtime
     ) {
+        this.realtime = realtime;
         this.incidentRepository = incidentRepository;
         this.updateRepository = updateRepository;
         this.userRepository = userRepository;
@@ -238,6 +242,7 @@ public class AdminIncidentService {
                 )
         );
 
+        realtime.changed(saved.getReportedBy().getId());
         return toAdminResponse(saved, Instant.now());
     }
 

@@ -1,3 +1,5 @@
+import { useRealtime } from '../../hooks/useRealtime'
+import LiveConnection from '../../components/ui/LiveConnection'
 import { useEffect, useState } from 'react'
 import { Link, useParams, useLocation } from 'react-router-dom'
 import { ArrowLeft, CheckCircle2, Copy, MapPin, RefreshCw } from 'lucide-react'
@@ -46,6 +48,8 @@ export default function IncidentDetailsPage() {
     return () => { active = false }
   }, [accessToken, id, historyPage, revision])
 
+  const connection = useRealtime(refresh)
+
   function refresh() {
     setLoading(true)
     setError('')
@@ -74,6 +78,7 @@ export default function IncidentDetailsPage() {
 
   return (
     <section className="incident-workspace">
+          <LiveConnection status={connection} />
       <Link to="/citizen/incidents" className="incident-back">
         <ArrowLeft size={17} /> Back to my incidents
       </Link>

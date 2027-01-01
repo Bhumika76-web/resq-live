@@ -1,4 +1,6 @@
-﻿import { useEffect, useState } from 'react'
+import { useRealtime } from '../../hooks/useRealtime'
+import LiveConnection from '../../components/ui/LiveConnection'
+import { useEffect, useState } from 'react'
 import axios from 'axios'
 
 import {
@@ -159,6 +161,8 @@ export default function AdminDashboard() {
     return () => { active = false }
   }, [accessToken, selectedId, historyPage, revision])
 
+  const connection = useRealtime(refresh)
+
   function refresh() {
     setLoading(true)
     setError('')
@@ -252,6 +256,7 @@ export default function AdminDashboard() {
           </span>
 
           <h1>Command center.</h1>
+          <LiveConnection status={connection} />
 
           <p>
             Monitor emergencies, evaluate urgency and

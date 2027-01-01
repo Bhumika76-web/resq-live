@@ -1,3 +1,5 @@
+import { useRealtime } from '../../hooks/useRealtime'
+import LiveConnection from '../../components/ui/LiveConnection'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, CirclePlus, ClipboardList, RefreshCw } from 'lucide-react'
@@ -43,6 +45,8 @@ export default function MyIncidentsPage() {
     return () => { active = false }
   }, [accessToken, page, status, revision])
 
+  const connection = useRealtime(refresh)
+
   function refresh() {
     setLoading(true)
     setError('')
@@ -60,6 +64,7 @@ export default function MyIncidentsPage() {
       <header className="incident-heading">
         <span className="incident-kicker">PERSONAL RECORDS / 02</span>
         <h1>My incidents.</h1>
+          <LiveConnection status={connection} />
         <p>Monitor the progress of your submitted incident reports.</p>
       </header>
 

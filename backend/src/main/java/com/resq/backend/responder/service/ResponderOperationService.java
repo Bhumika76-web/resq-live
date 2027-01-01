@@ -23,6 +23,8 @@ import java.util.Objects;
 @Service
 public class ResponderOperationService {
 
+    private final com.resq.backend.realtime.service.IncidentRealtime realtime;
+
     private final AssignmentRepository assignments;
     private final IncidentRepository incidents;
     private final IncidentUpdateRepository updates;
@@ -32,8 +34,10 @@ public class ResponderOperationService {
         AssignmentRepository assignments,
         IncidentRepository incidents,
         IncidentUpdateRepository updates,
-        UserRepository users
+        UserRepository users,
+        com.resq.backend.realtime.service.IncidentRealtime realtime
     ) {
+        this.realtime = realtime;
         this.assignments = assignments;
         this.incidents = incidents;
         this.updates = updates;
@@ -87,6 +91,7 @@ public class ResponderOperationService {
             "Responder started the operation."
         ));
 
+        realtime.changed(incident.getReportedBy().getId(), userId);
         return toResponse(assignment);
     }
 
@@ -136,6 +141,7 @@ public class ResponderOperationService {
             "Responder completed the operation. Awaiting administrative closure."
         ));
 
+        realtime.changed(incident.getReportedBy().getId(), userId);
         return toResponse(assignment);
     }
 

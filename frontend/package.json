@@ -13,6 +13,7 @@
     "@fontsource-variable/inter": "^6.0.2",
     "@fontsource-variable/manrope": "^6.0.0",
     "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@stomp/stompjs": "^7.5.0",
     "axios": "^1.23.0",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.97.0",

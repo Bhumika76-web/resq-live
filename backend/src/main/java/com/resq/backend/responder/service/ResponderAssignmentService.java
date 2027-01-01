@@ -27,6 +27,8 @@ import java.util.Objects;
 @Service
 public class ResponderAssignmentService {
 
+    private final com.resq.backend.realtime.service.IncidentRealtime realtime;
+
     private static final List<AssignmentStatus> ACTIVE_STATUSES =
             List.of(
                 AssignmentStatus.ASSIGNED,
@@ -44,8 +46,10 @@ public class ResponderAssignmentService {
             AssignmentRepository assignments,
             IncidentRepository incidents,
             IncidentUpdateRepository updates,
-            UserRepository users
+            UserRepository users,
+        com.resq.backend.realtime.service.IncidentRealtime realtime
     ) {
+        this.realtime = realtime;
         this.profiles = profiles;
         this.assignments = assignments;
         this.incidents = incidents;
@@ -155,6 +159,7 @@ public class ResponderAssignmentService {
             )
         );
 
+        realtime.changed(incident.getReportedBy().getId(), profile.getUser().getId());
         return toResponse(saved);
     }
 
