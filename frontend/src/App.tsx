@@ -4,7 +4,6 @@ import LoginPage from './pages/public/LoginPage'
 import RegisterPage from './pages/public/RegisterPage'
 import StatusPage from './pages/public/StatusPage'
 import ProtectedRoute from './features/auth/ProtectedRoute'
-import PortalPlaceholder from './components/layout/PortalPlaceholder'
 import CitizenLayout from './components/layout/CitizenLayout'
 import CitizenDashboard from './pages/citizen/CitizenDashboard'
 import SafetyPage from './pages/citizen/SafetyPage'
@@ -13,6 +12,7 @@ import MyIncidentsPage from './pages/citizen/MyIncidentsPage'
 import IncidentDetailsPage from './pages/citizen/IncidentDetailsPage'
 import AdminLayout from './components/layout/AdminLayout'
 import AdminDashboard from './pages/admin/AdminDashboard'
+import ResponderDashboard from './pages/responder/ResponderDashboard'
 
 import './styles/landing.css'
 import './styles/routes.css'
@@ -37,7 +37,7 @@ export default function App() {
 
       <Route element={<ProtectedRoute allowedRoles={['RESPONDER']} />}>
         <Route path="/responder" element={<Navigate to="/responder/dashboard" replace />} />
-        <Route path="/responder/dashboard" element={<PortalPlaceholder title="Responder workspace" />} />
+        <Route path="/responder/dashboard" element={<ResponderDashboard />} />
       </Route>
 
       <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>

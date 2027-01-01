@@ -1,4 +1,3 @@
-
 package com.resq.backend.config;
 
 import org.springframework.context.annotation.Bean;
@@ -23,27 +22,23 @@ public class SecurityConfig {
 
     @Bean
     public JwtAuthenticationConverter jwtAuthenticationConverter() {
+        JwtGrantedAuthoritiesConverter authorities =
+            new JwtGrantedAuthoritiesConverter();
 
-        JwtGrantedAuthoritiesConverter authoritiesConverter =
-                new JwtGrantedAuthoritiesConverter();
-
-        authoritiesConverter.setAuthoritiesClaimName("roles");
-        authoritiesConverter.setAuthorityPrefix("ROLE_");
+        authorities.setAuthoritiesClaimName("roles");
+        authorities.setAuthorityPrefix("ROLE_");
 
         JwtAuthenticationConverter converter =
-                new JwtAuthenticationConverter();
+            new JwtAuthenticationConverter();
 
-        converter.setJwtGrantedAuthoritiesConverter(
-                authoritiesConverter
-        );
-
+        converter.setJwtGrantedAuthoritiesConverter(authorities);
         return converter;
     }
 
     @Bean
     public SecurityFilterChain securityFilterChain(
-            HttpSecurity http,
-            JwtAuthenticationConverter jwtConverter
+        HttpSecurity http,
+        JwtAuthenticationConverter jwtConverter
     ) throws Exception {
 
         http
@@ -58,11 +53,12 @@ public class SecurityConfig {
             )
 
             .authorizeHttpRequests(auth -> auth
-
                 .requestMatchers(
                     HttpMethod.POST,
                     "/api/auth/register",
-                    "/api/auth/login"
+                    "/api/auth/login",
+                    "/api/auth/refresh",
+                    "/api/auth/logout"
                 ).permitAll()
 
                 .requestMatchers(

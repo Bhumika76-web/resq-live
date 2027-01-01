@@ -1,5 +1,4 @@
 import { createContext } from 'react'
-
 import type {
   CurrentUser,
   LoginRequest,
@@ -15,8 +14,9 @@ export interface AuthContextValue {
   user: CurrentUser | null
   accessToken: string | null
   isAuthenticated: boolean
-  login: (credentials: LoginRequest) => Promise<CurrentUser>
-  logout: () => void
+  isInitializing: boolean
+  login: (request: LoginRequest) => Promise<CurrentUser>
+  logout: () => Promise<void>
 }
 
 export const AuthContext =
