@@ -1,0 +1,12 @@
+﻿.dispatch-panel, .dispatch-candidate, .dispatch-confirm {
+  display: flex; flex-direction: column; gap: 12px; min-width: 0;
+}
+.dispatch-panel { border-top: 1px solid var(--color-border); padding-top: 18px; }
+.dispatch-candidate, .dispatch-confirm { border: 1px solid var(--color-border); border-radius: 8px; padding: 16px; background: var(--color-background); }
+.dispatch-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.dispatch-top h4 { margin: 4px 0; overflow-wrap: anywhere; }
+.dispatch-top small { font-family: var(--font-mono); font-size: 10px; color: var(--color-text-secondary); }
+.dispatch-top > strong { color: var(--color-success); font-size: 18px; }
+.dispatch-candidate p { font-size: 12px; color: var(--color-text-secondary); }
+.dispatch-candidate button[aria-pressed="true"] { border-color: var(--color-primary); background: #e4efe6; }
+@media (max-width: 600px) { .dispatch-confirm button { width: 100%; } }

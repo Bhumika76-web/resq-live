@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import axios from 'axios'
 
 import {
@@ -15,6 +15,7 @@ import {
 
 import { useAuth } from '../../hooks/useAuth'
 import { adminService } from '../../services/adminService'
+import SmartDispatch from './SmartDispatch'
 import AdminIncidentMap from '../../components/map/AdminIncidentMap'
 
 import type {
@@ -620,10 +621,18 @@ export default function AdminDashboard() {
                 </div>
               )}
 
-              {detail.incident.status === 'VERIFIED' && (
-                <div className="admin-success">
-                  Verified and awaiting responder assignment.
-                </div>
+              {accessToken && !detailLoading && (
+                <SmartDispatch
+                  key={`${detail.incident.id}:${detail.incident.version}:${revision}`}
+                  incident={detail.incident}
+                  token={accessToken}
+                  disabled={saving}
+                  onBusy={setSaving}
+                  onAssigned={() => {
+                    setSuccess('Responder assigned successfully.')
+                    refresh()
+                  }}
+                />
               )}
 
               <div className="admin-history">
