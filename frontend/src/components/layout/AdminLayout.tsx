@@ -59,6 +59,7 @@ export default function AdminLayout() {
             <LayoutDashboard size={19} />
             Command center
           </NavLink>
+        <NavLink to="/admin/resources" onClick={() => setMenuOpen(false)} className={({isActive}) => "citizen-nav-link" + (isActive ? " is-active" : "")}>Resource inventory</NavLink>
         </nav>
 
         <div className="citizen-sidebar-bottom">

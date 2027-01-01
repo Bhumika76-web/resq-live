@@ -1,3 +1,4 @@
+import ResourcesPage from './pages/admin/ResourcesPage'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import HomePage from './pages/public/HomePage'
 import LoginPage from './pages/public/LoginPage'
@@ -38,12 +39,14 @@ export default function App() {
       <Route element={<ProtectedRoute allowedRoles={['RESPONDER']} />}>
         <Route path="/responder" element={<Navigate to="/responder/dashboard" replace />} />
         <Route path="/responder/dashboard" element={<ResponderDashboard />} />
+        <Route path="/responder/resources" element={<ResourcesPage />} />
       </Route>
 
       <Route element={<ProtectedRoute allowedRoles={['ADMIN']} />}>
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<AdminDashboard />} />
+          <Route path="resources" element={<ResourcesPage />} />
         </Route>
       </Route>
 
