@@ -53,19 +53,19 @@ const portals = [
     description: 'Manage assignments and coordinate field operations.',
     icon: Activity,
     path: '/responder/dashboard',
-    status: 'IN DEVELOPMENT',
+    status: 'WORKSPACE AVAILABLE',
   },
   {
     title: 'Administrator',
     description: 'Oversee incidents, teams and critical resources.',
     icon: ShieldCheck,
     path: '/admin/dashboard',
-    status: 'IN DEVELOPMENT',
+    status: 'WORKSPACE AVAILABLE',
   },
 ]
 
 export default function HomePage() {
-  const { isAuthenticated } = useAuth()
+  const { isAuthenticated, user } = useAuth()
 
   return (
     <>
@@ -181,12 +181,13 @@ export default function HomePage() {
                 </span>
 
                 <Link
-                  to={path}
+                  to={isAuthenticated && user && path.startsWith('/' + user.role.toLowerCase() + '/') ? path : `/login?portal=${title === 'Administrator' ? 'admin' : title.toLowerCase()}`}
                   className="portal-access-link"
                 >
-                  Access workspace
+                  {title} login
                   <ArrowUpRight size={16} />
                 </Link>
+                
               </article>
             ))}
           </div>

@@ -60,6 +60,7 @@ export default function AdminLayout() {
             Command center
           </NavLink>
         <NavLink to="/admin/resources" onClick={() => setMenuOpen(false)} className={({isActive}) => "citizen-nav-link" + (isActive ? " is-active" : "")}>Resource inventory</NavLink>
+          <NavLink to="/admin/responder-access" onClick={() => setMenuOpen(false)} className="citizen-nav-link">Responder applications</NavLink>
         </nav>
 
         <div className="citizen-sidebar-bottom">

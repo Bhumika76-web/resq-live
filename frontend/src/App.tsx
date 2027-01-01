@@ -1,3 +1,4 @@
+import ResponderAccessPage from './pages/public/ResponderAccessPage'
 import ResourcesPage from './pages/admin/ResourcesPage'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import HomePage from './pages/public/HomePage'
@@ -32,6 +33,7 @@ export default function App() {
           <Route path="report" element={<ReportIncidentPage />} />
           <Route path="incidents" element={<MyIncidentsPage />} />
           <Route path="incidents/:incidentId" element={<IncidentDetailsPage />} />
+          <Route path="responder-access" element={<ResponderAccessPage />} />
           <Route path="safety" element={<SafetyPage />} />
         </Route>
       </Route>
@@ -47,6 +49,7 @@ export default function App() {
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<AdminDashboard />} />
           <Route path="resources" element={<ResourcesPage />} />
+          <Route path="responder-access" element={<ResponderAccessPage />} />
         </Route>
       </Route>
 

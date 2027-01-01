@@ -4,6 +4,7 @@ import type { FormEvent } from 'react'
 import {
   Link,
   Navigate,
+  useLocation,
 } from 'react-router-dom'
 
 import {
@@ -26,6 +27,9 @@ import '../../styles/auth.css'
 
 export default function RegisterPage() {
   const { user, isAuthenticated } = useAuth()
+  const location = useLocation()
+  const applying = new URLSearchParams(location.search).get("apply") === "responder"
+  const loginPath = applying ? "/login?apply=responder" : "/login"
 
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
@@ -117,7 +121,7 @@ export default function RegisterPage() {
   if (isAuthenticated && user) {
     return (
       <Navigate
-        to={getRoleDashboard(user.role)}
+        to={applying && user.role === "CITIZEN" ? "/citizen/responder-access" : getRoleDashboard(user.role)}
         replace
       />
     )
@@ -142,7 +146,7 @@ export default function RegisterPage() {
             successfully. Sign in to access your workspace.
           </p>
 
-          <Link to="/login" className="auth-submit">
+          <Link to={loginPath} className="auth-submit">
             Continue to sign in
             <ArrowRight size={19} />
           </Link>
@@ -156,14 +160,14 @@ export default function RegisterPage() {
       <div className="auth-heading">
         <span className="auth-kicker">
           <span />
-          CITIZEN ACCESS / 02
+          {applying ? "RESPONDER APPLICATION / 02" : "CITIZEN ACCESS / 02"}
         </span>
 
-        <h1>Join the network.</h1>
+        <h1>{applying ? "Become a responder." : "Join the network."}</h1>
 
         <p>
-          Create your citizen account to report incidents
-          and track response activity.
+          {applying ? "Create an applicant account, then sign in to submit your responder application." : "Create your citizen account to report incidents and track response activity."}
+
         </p>
       </div>
 
@@ -366,7 +370,7 @@ export default function RegisterPage() {
 
       <div className="auth-switch">
         Already registered?
-        <Link to="/login">Sign in</Link>
+        <Link to={loginPath}>Sign in</Link>
       </div>
 
       <div className="auth-security-note">

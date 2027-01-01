@@ -25,11 +25,14 @@ import { getLoginDestination } from '../../utils/loginRedirect'
 import '../../styles/auth.css'
 
 export default function LoginPage() {
-  const { login, user, isAuthenticated } = useAuth()
+  const { login, logout, user, isAuthenticated } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
 
-  const requestedPath: unknown = location.state?.from
+  const applying = new URLSearchParams(location.search).get("apply") === "responder" || location.state?.from === "/citizen/responder-access"
+  const requestedPath: unknown = applying ? "/citizen/responder-access" : location.state?.from
+  const portal = new URLSearchParams(location.search).get('portal')
+  const portalLabel = portal === 'admin' ? 'Administrator' : portal === 'responder' ? 'Responder' : portal === 'citizen' ? 'Citizen' : 'Response'
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -75,6 +78,10 @@ export default function LoginPage() {
     }
   }
 
+  if (isAuthenticated && user && portal && portal !== user.role.toLowerCase()) {
+    return <AuthLayout><div className="auth-heading"><h1>Switch workspace</h1><p>Signed in as {user.fullName} ({user.role}). Sign out to use another account.</p></div><button className="auth-submit" onClick={() => { void logout() }}>Sign out and switch</button><Link to="/">Return home</Link></AuthLayout>
+  }
+
   if (isAuthenticated && user) {
     return (
       <Navigate
@@ -92,10 +99,10 @@ export default function LoginPage() {
           SECURE PORTAL / 01
         </span>
 
-        <h1>Welcome back.</h1>
+        <h1>{applying ? "Join the response team." : `${portalLabel} login.`}</h1>
 
         <p>
-          Sign in to access your response workspace.
+          {applying ? "Sign in or create an account to submit your responder application for administrator approval." : "Sign in with your assigned account. Your database role determines your workspace."}
         </p>
       </div>
 
@@ -197,8 +204,24 @@ export default function LoginPage() {
       </form>
 
       <div className="auth-switch">
-        New to ResQ Live?
-        <Link to="/register">Create an account</Link>
+        {applying ? (
+          <>
+            New applicant?
+            <Link to="/register?apply=responder">Create applicant account</Link>
+          </>
+        ) : portal === 'responder' ? (
+          <>
+            Not a responder yet?
+            <Link to="/login?apply=responder">Apply to become a responder</Link>
+          </>
+        ) : portal === 'admin' ? (
+          <span>Authorized administrators only.</span>
+        ) : (
+          <>
+            New to ResQ Live?
+            <Link to="/register">Create a citizen account</Link>
+          </>
+        )}
       </div>
 
       <div className="auth-security-note">

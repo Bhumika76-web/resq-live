@@ -1,0 +1,7 @@
+CREATE TABLE responder_applications (
+ user_id BIGINT PRIMARY KEY,
+ category VARCHAR(30) NOT NULL,
+ status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+ created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+ FOREIGN KEY (user_id) REFERENCES users(id)
+);

@@ -7,12 +7,16 @@ const allowedDestinations: Record<Role, readonly string[]> = {
     '/citizen/report',
     '/citizen/incidents',
     '/citizen/safety',
+    '/citizen/responder-access',
   ],
   RESPONDER: [
     '/responder/dashboard',
+    '/responder/resources',
   ],
   ADMIN: [
     '/admin/dashboard',
+    '/admin/resources',
+    '/admin/responder-access',
   ],
 }
 
